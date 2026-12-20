@@ -1,9 +1,9 @@
-export default function Recipe(props) {
-  return (  
-    <section>
-      {props.recipe}
-    </section> 
-  
+import ReactMarkdown from 'react-markdown'
 
+export default function Recipe(props) {
+  return (
+    <section className="suggested-recipe-container">
+      <ReactMarkdown>{props.recipe}</ReactMarkdown>
+    </section>
   )
 }

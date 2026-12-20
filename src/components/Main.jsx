@@ -1,26 +1,27 @@
 import React from "react";
-import ClaudeRecipe from "./ClaudeRecipe";
+import Recipe from "./Recipe";
 import IngredientsList from "./IngredientsList";
+import { getRecipeFromMistral } from "../../ai";
 
 export default function Main() {
-  const [ingredients, setIngredients] = React.useState(["apple", "banana", "orage"]);
-  const [recipeShown, setRecipeShown] = React.useState(false)
+  const [ingredients, setIngredients] = React.useState([]);
+  const [recipe, setRecipe] = React.useState("")
 
 
-  const handleSubmit = (formData) => {
-    const newIngredients = formData.get("ingredient")
-    setIngredients(prevIngredients => [...prevIngredients, newIngredients])
+  function addIngredient(formData) {
+    const newIngredient = formData.get("ingredient")
+    setIngredients(prevIngredients => [...prevIngredients, newIngredient])
+  }
 
-  };
-
-  function getRecipe() {
-    setRecipeShown(prevRecipeShown => !prevRecipeShown)
+  async function getRecipe() {
+    const recipeMarkdown = await getRecipeFromMistral(ingredients)
+    setRecipe(recipeMarkdown)
 
   }
 
   return (
     <main>
-      <form action={handleSubmit} className="ingredient-form" onSubmit={handleSubmit}>
+      <form action={addIngredient} className="ingredient-form">
         <input
           type="text"
           placeholder="e.g. 1 cup of sugar"
@@ -34,8 +35,8 @@ export default function Main() {
       {ingredients.length > 0 && (
         <IngredientsList getRecipe={getRecipe} ingredients={ingredients}/>
       )}
-      {recipeShown && (
-        <ClaudeRecipe />
+      {recipe && (
+        <Recipe recipe={recipe} />
       )}
 
 
